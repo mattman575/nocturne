@@ -259,3 +259,7 @@ seek bar interpolates position locally so it moves smoothly.
   removed artist top tracks. Artist pages are built from an `artist:"…"` search instead.
 - Nocturne is its own playback device. It doesn't remote-control other Spotify Connect devices.
 - Logs: `RUST_LOG=nocturne=debug,librespot=info nocturne`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Nocturne uses [librespot](https://github.com/librespot-org/librespot) (MIT). It is not affiliated with or endorsed by Spotify.
