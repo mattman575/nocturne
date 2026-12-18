@@ -1,0 +1,52 @@
+[package]
+name = "nocturne"
+version = "0.1.0"
+edition = "2024"
+description = "A minimal, translucent native Spotify client for Linux/Wayland"
+license = "MIT"
+
+[dependencies]
+# GUI
+eframe = "0.38"
+egui = "0.38"
+
+# Spotify
+librespot-core = { version = "0.8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-playback = { version = "0.8", default-features = false, features = ["rodio-backend", "rustls-tls-webpki-roots"] }
+librespot-metadata = { version = "0.8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-oauth = { version = "0.8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+rspotify = { version = "0.16", default-features = false, features = ["client-reqwest", "reqwest-rustls-tls"] }
+
+# Runtime / system
+tokio = { version = "1", features = ["full"] }
+mpris-server = "0.11"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "form", "json", "query"] }
+oauth2 = { version = "5", default-features = false }
+# Several deps enable different rustls crypto backends; we pick one at startup.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+
+# Config / util
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+notify = "9"
+directories = "6"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+librespot-connect = { version = "0.8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+serde_json = "1"
+
+[features]
+default = []
+# Use PulseAudio (pipewire-pulse) directly instead of rodio/ALSA
+pulse = ["librespot-playback/pulseaudio-backend"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

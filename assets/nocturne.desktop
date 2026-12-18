@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nocturne
+GenericName=Music Player
+Comment=Minimal translucent Spotify client
+Exec=nocturne
+Icon=multimedia-audio-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=nocturne
